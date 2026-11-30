@@ -12,9 +12,10 @@ models:
       - name: ville
         data_tests:
           - not_null
-          - accepted_values:
+          - relationships:
               arguments:
-                values: ['paris', 'lyon','marseille']
+                to: ref('villes')
+                field: ville
       - name: date_meteo
         data_tests:
           - not_null
