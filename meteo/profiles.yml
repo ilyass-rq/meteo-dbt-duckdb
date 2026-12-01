@@ -1,0 +1,13 @@
+meteo:
+  outputs:
+    dev:
+      type: duckdb
+      path: ../meteo.duckdb
+      threads: 1
+
+    prod:
+      type: duckdb
+      path: prod.duckdb
+      threads: 4
+
+  target: dev

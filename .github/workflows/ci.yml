@@ -1,0 +1,15 @@
+name: ci_dbt
+on: pull_request
+jobs:
+  test:
+    name: dbt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ingestion/fetch_meteo.py
+      - run: uv run dbt deps
+        working-directory: meteo 
+      - run: uv run dbt build
+        working-directory: meteo 
