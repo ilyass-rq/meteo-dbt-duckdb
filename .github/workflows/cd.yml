@@ -1,0 +1,28 @@
+name: deploiement
+on:
+  push:
+    branches: [main]
+permissions:
+  pages: write
+  id-token: write
+jobs:
+  build:
+    name: dbt
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run ingestion/fetch_meteo.py
+      - run: uv run dbt deps
+        working-directory: meteo 
+      - run: uv run dbt build
+        working-directory: meteo   
+      - run: uv run dbt docs generate
+        working-directory: meteo
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: meteo/target
+      - uses: actions/deploy-pages@v4
