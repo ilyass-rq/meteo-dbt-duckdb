@@ -25,7 +25,7 @@ jobs:
         working-directory: meteo   
       - run: uv run dbt docs generate
         working-directory: meteo
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: meteo/target
       - uses: actions/deploy-pages@v4
