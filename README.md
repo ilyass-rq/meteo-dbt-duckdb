@@ -66,10 +66,17 @@ uv run dbt docs serve
 ## CI/CD
 
 - **CI** (`.github/workflows/ci.yml`) : à chaque pull request, une machine neuve installe le projet, lance l'ingestion puis `dbt build` (modèles + tests). On ne merge que si tout est vert.
-- **CD** (`.github/workflows/cd.yml`) : à chaque merge sur `main` (ou à la main avec « Run workflow »), reconstruit la base, génère la documentation dbt et la publie sur GitHub Pages.
+- **CD** (`.github/workflows/cd.yml`) : à chaque merge sur `main` à chaque lundi à 9h UTC (planning) (ou à la main avec « Run workflow »), reconstruit la base, génère la documentation dbt et la publie sur GitHub Pages.
+
 
 ## Prochaines étapes
 
-- Nouveaux marts (villes sans données récentes, agrégations)
 - Base `meteo.duckdb` téléchargeable via une Release
-- Exécution planifiée chaque semaine
+- Image Docker du projet
+- Linter SQL (sqlfluff)
+- Mise à jour des actions GitHub (avertissement Node 20)
+
+## qualité des données
+
+- Test de fraîcheur `villes_sans_donnees_recentes` (severity warn) : signale les villes sans donnée depuis plus de 7 jours.
+
